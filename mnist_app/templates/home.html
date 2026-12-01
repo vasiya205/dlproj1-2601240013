@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Railway Track Fault Deep Learning Project</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef3f9;
+            text-align: center;
+            padding: 60px;
+        }
+        .box {
+            background: white;
+            padding: 35px;
+            width: 500px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #ccc;
+        }
+        h1 { color: #17467d; }
+        select, button {
+            width: 90%;
+            padding: 12px;
+            margin: 15px;
+            font-size: 16px;
+        }
+        button {
+            background: #17467d;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Deep Learning Models</h1>
+    <p>Railway Track Fault Image Classification — Non Defective vs Defective</p>
+
+    <form action="{% url 'run_model' %}" method="get">
+        <select name="model">
+            <option value="preprocessing">1. Dataset Preprocessing</option>
+            <option value="perceptron">2. Perceptron</option>
+            <option value="mlp">3. Multilayer Perceptron</option>
+            <option value="cnn">4. CNN</option>
+            <option value="resnet">5. ResNet</option>
+            <option value="efficientnet">6. EfficientNet</option>
+            <option value="convnext">7. ConvNeXt</option>
+            <option value="vit">8. Vision Transformer</option>
+            <option value="rnn">9. RNN</option>
+            <option value="lstm">10. LSTM</option>
+            <option value="gru">11. GRU</option>
+            <option value="transformer">12. Transformer</option>
+            <option value="nanogpt">13. nanoGPT</option>
+        </select>
+
+        <button type="submit">Run Selected Model</button>
+    </form>
+    <button type="button"
+        onclick="if(confirm('Exit the application?'))
+                 window.location.replace('about:blank')">
+    Exit Application
+</button>
+</div>
+
+</body>
+</html>

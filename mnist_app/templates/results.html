@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deep Learning Model Results</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef3f9;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .box {
+            background: white;
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #ccc;
+        }
+
+        h1, h2 {
+            color: #17467d;
+        }
+
+        .output {
+            background: #f4f6f8;
+            padding: 20px;
+            text-align: left;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .graph {
+            margin: 25px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .graph img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .error {
+            color: red;
+            padding: 15px;
+        }
+
+        a {
+            display: inline-block;
+            background: #17467d;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>Deep Learning Model Results</h1>
+
+    <h2>Selected Model: {{ model|title }}</h2>
+
+    <p>Railway Track Fault Dataset — Non Defective and Defective Tracks</p>
+
+    {% if error %}
+
+        <div class="error">
+            <h3>Execution Error</h3>
+            <p>{{ error }}</p>
+        </div>
+
+    {% else %}
+
+        <h2>Training and Testing Output</h2>
+
+        <div class="output">
+            <pre>{{ output }}</pre>
+        </div>
+
+        <h2>Model Visualizations</h2>
+
+        {% for image in images %}
+
+            <div class="graph">
+                <img src="{{ image }}" alt="Model visualization">
+            </div>
+
+        {% empty %}
+
+            <p>No graphs were generated.</p>
+
+        {% endfor %}
+
+    {% endif %}
+
+    <a href="{% url 'home' %}">Back to Home</a>
+
+</div>
+
+</body>
+</html>

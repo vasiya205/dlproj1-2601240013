@@ -1,0 +1,33 @@
+STEPS TO RUN IN VS CODE (Windows)
+=================================
+1. Install Python 3.11 (python.org). Tick "Add python.exe to PATH" while installing.
+2. Extract dlproj1.zip. Open VS Code -> File -> Open Folder -> choose the dlproj1 folder.
+3. Open the terminal: Terminal -> New Terminal. Run these one by one:
+
+   py -3.11 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+4. Download the Kaggle dataset:
+   https://www.kaggle.com/datasets/gpiosenka/railway-track-fault-detection-resized-224-x-224
+   Extract it. Pick 10 "Non defective" images and 10 "Defective" images. Copy:
+     8 non defective -> dataset\train\non_defective
+     2 non defective -> dataset\test\non_defective
+     8 defective     -> dataset\train\defective
+     2 defective     -> dataset\test\defective
+   (Use different images for train and test.)
+
+5. Convert to PNG and check counts:
+   .\.venv\Scripts\python.exe convert_to_png.py
+
+6. Test each model (example):
+   .\.venv\Scripts\python.exe -m mnist_app.modelsdl.preprocessing
+   .\.venv\Scripts\python.exe -m mnist_app.modelsdl.perceptron
+   (same for mlp, cnn, resnet, efficientnet, convnext, vit, rnn, lstm, gru, transformer, nanogpt)
+
+7. Start the website:
+   .\.venv\Scripts\python.exe manage.py runserver
+   Open http://127.0.0.1:8000/ , choose a model, click Run Selected Model.
+   Stop with Ctrl + C.  (Or just double-click run.bat.)
+
+If "running scripts is disabled" error comes: you are fine, the commands above
+call python.exe directly, so no activation is needed.
